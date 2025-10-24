@@ -1,0 +1,4 @@
+.vscode/
+vendor/
+RSS_Aggregator.exe
+.env
