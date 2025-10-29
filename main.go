@@ -26,17 +26,17 @@ func main() {
 		log.Fatal("PORT is not found in requirement")
 	}
 
-	// Database Connection 
+	// Database Connection
 	dbURL := os.Getenv("DB_URL")
 	if dbURL == "" {
 		log.Fatal("Database URL is not there")
 	}
 
-	conn, errC :=sql.Open("postgres",dbURL)
+	conn, errC := sql.Open("postgres", dbURL)
 	if errC != nil {
 		log.Fatal("Error in Connecting database")
 	}
-	queries:= database.New(conn)
+	queries := database.New(conn)
 	apiCfg := apiConfig{
 		DB: queries,
 	}
@@ -60,6 +60,7 @@ func main() {
 	v1Router.Get("/healthz", handlerReadiness)
 	v1Router.Get("/err", handlerErr)
 	v1Router.Post("/users", apiCfg.handlerCreateUser)
+	v1Router.Get("/users", apiCfg.handlerGetUser)
 	r.Mount("/v1", v1Router)
 
 	log.Printf("Server starting on port %v", portString)
